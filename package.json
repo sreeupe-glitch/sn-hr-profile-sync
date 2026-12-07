@@ -1,0 +1,18 @@
+{
+  "name": "sn-hr-profile-sync",
+  "version": "1.0.0",
+  "description": "Delta-based HR profile sync pattern for ServiceNow HRSD with an error queue instead of log-only failures.",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/*.js && for f in servicenow/*.js; do node -e \"new Function(require('fs').readFileSync('$f','utf8'))\" || exit 1; done",
+    "generate": "node scripts/generate_synthetic_data.js 1200",
+    "demo": "node scripts/run_sync.js",
+    "pretest": "node scripts/generate_synthetic_data.js 1200",
+    "predemo": "node scripts/generate_synthetic_data.js 1200"
+  }
+}
